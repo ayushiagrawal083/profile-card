@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Ayushi Agrawal — Software Engineer building thoughtful web, mobile, and interactive experiences.">
+  <title>Ayushi Agrawal — Software Engineer</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const theme = saved === 'light' || saved === 'dark' ? saved
+          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f4f0;
+      --surface: #fbfaf7;
+      --ink: #20231f;
+      --muted: #73766f;
+      --line: #dfdfd8;
+      --accent: #526b4e;
+      --accent-strong: #304b30;
+      --accent-soft: #e8eee3;
+      --shadow: 0 24px 70px rgba(35, 40, 30, .07);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #171a17;
+      --surface: #1e221e;
+      --ink: #eff0e9;
+      --muted: #a6ab9f;
+      --line: #343a32;
+      --accent: #a9c39e;
+      --accent-strong: #c8dfbc;
+      --accent-soft: #293329;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .22);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      margin: 0; min-height: 100vh; background: var(--page); color: var(--ink);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(100% - 40px, 1120px); margin-inline: auto; }
+    .topbar { min-height: 84px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .wordmark { display:flex; gap:11px; align-items:center; text-decoration:none; font-size:13px; font-weight:650; letter-spacing:-.02em; }
+    .monogram { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--line); border-radius:50%; color:var(--accent-strong); font-family:var(--serif); font-size:15px; }
+    .top-actions { display:flex; align-items:center; gap:24px; }
+    .availability { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .availability::before { content:""; width:7px; height:7px; flex:none; border-radius:50%; background:#79a66a; box-shadow:0 0 0 4px rgba(121, 166, 106, .15); }
+    .theme-toggle { display:flex; align-items:center; gap:9px; padding:9px 0 9px 13px; color:var(--muted); border:0; border-left:1px solid var(--line); background:transparent; cursor:pointer; font-size:12px; }
+    .theme-toggle svg { width:17px; height:17px; }
+    main { padding: clamp(58px, 10vw, 132px) 0 76px; }
+    .hero { display:grid; grid-template-columns:minmax(0, 1fr) 300px; align-items:center; gap:clamp(40px, 9vw, 120px); }
+    .eyebrow { display:flex; align-items:center; gap:11px; margin:0 0 23px; color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:28px; height:1px; background:currentColor; }
+    h1 { max-width:720px; margin:0; font-family:var(--serif); font-size:clamp(54px, 8vw, 92px); font-weight:400; letter-spacing:-.065em; line-height:.98; }
+    .role { margin:23px 0 0; font-size:clamp(16px, 2vw, 19px); color:var(--muted); letter-spacing:-.02em; }
+    .intro { max-width:580px; margin:29px 0 0; color:var(--muted); font-size:15px; line-height:1.85; }
+    .skills { display:flex; flex-wrap:wrap; gap:9px; margin:31px 0 0; padding:0; list-style:none; }
+    .skills li { border:1px solid var(--line); border-radius:999px; padding:9px 14px; color:var(--ink); font-size:12px; }
+    .actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:37px; }
+    .button { display:inline-flex; min-height:47px; align-items:center; justify-content:center; gap:10px; padding:0 17px; border:1px solid var(--line); border-radius:4px; text-decoration:none; font-size:12px; font-weight:600; cursor:pointer; transition:transform .18s ease, background-color .18s ease, border-color .18s ease; }
+    .button:hover { transform:translateY(-2px); }
+    .button-primary { color:#fff; background:#354d34; border-color:#354d34; }
+    :root[data-theme="dark"] .button-primary { color:#172016; background:#a9c39e; border-color:#a9c39e; }
+    .button-secondary { color:var(--ink); background:var(--surface); }
+    .button svg { width:15px; height:15px; flex:none; }
+    .portrait-card { position:relative; aspect-ratio: .83; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:24px; border:1px solid var(--line); border-radius:3px; background:linear-gradient(145deg, var(--accent-soft), var(--surface) 68%); box-shadow:var(--shadow); }
+    .portrait-card::before, .portrait-card::after { content:""; position:absolute; border:1px solid var(--line); border-radius:50%; }
+    .portrait-card::before { width:245px; height:245px; top:42px; right:-75px; }
+    .portrait-card::after { width:178px; height:178px; top:76px; right:-42px; }
+    .card-index { position:relative; z-index:1; color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+    .initials { position:absolute; inset:0; display:grid; place-items:center; color:var(--accent); font-family:var(--serif); font-size:clamp(100px, 15vw, 174px); letter-spacing:-.1em; }
+    .card-caption { position:relative; z-index:1; display:flex; align-items:end; justify-content:space-between; gap:14px; }
+    .card-caption strong { display:block; font-family:var(--serif); font-size:23px; font-weight:400; }
+    .card-caption span { display:block; margin-top:5px; color:var(--muted); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+    .card-mark { color:var(--accent); font-family:var(--serif); font-size:26px; }
+    .details { display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:clamp(76px, 12vw, 138px); padding-top:24px; border-top:1px solid var(--line); }
+    .detail-label { margin:0 0 17px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .contact-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; }
+    .email-link, .social-link { font-size:13px; text-decoration:none; }
+    .email-link:hover, .social-link:hover { color:var(--accent-strong); }
+    .socials { display:flex; flex-wrap:wrap; gap:21px; }
+    .social-link { display:inline-flex; align-items:center; gap:7px; }
+    .social-link svg { width:15px; height:15px; }
+    footer { padding:0 0 27px; color:var(--muted); font-size:11px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--line); padding-top:19px; }
+    .notice { min-height:18px; margin:12px 0 0; color:var(--accent-strong); font-size:12px; }
+    :focus { outline:3px solid #8baa7c; outline-offset:4px; }
+    @supports selector(:focus-visible) {
+      :focus:not(:focus-visible) { outline:none; }
+    }
+    @media (max-width:720px) {
+      .shell { width:min(100% - 36px, 560px); }
+      .topbar { min-height:72px; }
+      .availability { width:9px; height:9px; overflow:hidden; font-size:0; gap:0; }
+      .availability::before { width:8px; height:8px; }
+      .top-actions { gap:16px; }
+      .theme-toggle { padding-left:14px; }
+      main { padding-top:62px; }
+      .hero { grid-template-columns:1fr; gap:45px; }
+      .portrait-card { width:min(100%, 360px); aspect-ratio:1.16; }
+      .portrait-card::before { right:30px; }
+      .portrait-card::after { right:64px; }
+      .details { grid-template-columns:1fr; gap:29px; margin-top:75px; }
+    }
+    @media (max-width:420px) {
+      .shell { width:calc(100% - 32px); }
+      .wordmark { font-size:12px; }
+      .monogram { width:31px; height:31px; }
+      .actions { display:grid; grid-template-columns:1fr 1fr; }
+      .button { padding-inline:10px; font-size:11px; }
+      .contact-row { gap:14px; }
+      .email-link { font-size:12px; }
+      .footer-inner { flex-direction:column; gap:8px; }
+    }
+    @media (max-width:360px) {
+      .shell { width:calc(100% - 24px); }
+      .wordmark { gap:7px; font-size:11px; }
+      .top-actions { gap:10px; }
+      .theme-toggle { gap:6px; padding-left:10px; font-size:11px; }
+      .actions { grid-template-columns:1fr; }
+      .button { justify-content:center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Ayushi Agrawal, home"><span class="monogram" aria-hidden="true">AA</span><span>Ayushi Agrawal</span></a>
+      <div class="top-actions">
+        <span class="availability">Available for opportunities</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="profile-name">
+        <div>
+          <p class="eyebrow">Personal profile</p>
+          <h1 id="profile-name">Ayushi<br>Agrawal</h1>
+          <p class="role">Software Engineer</p>
+          <p class="intro">I build scalable web and mobile experiences, with a focus on React, React Native, and interactive iGaming products.</p>
+          <ul class="skills" aria-label="Technical skills"><li>React.js</li><li>React Native</li><li>PixiJS</li></ul>
+          <div class="actions">
+            <button class="button button-primary" id="copy-email" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Copy email
+            </button>
+            <a class="button button-secondary" href="Docs/Ayushi%20Agrawal%20-%20SDE-1%20Resume.pdf" download="Ayushi-Agrawal-Resume.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg>
+              Download resume
+            </a>
+          </div>
+          <p class="notice" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="portrait-card" aria-label="Ayushi Agrawal profile card">
+          <span class="card-index">Engineer / 01</span>
+          <span class="initials" aria-hidden="true">Aa</span>
+          <div class="card-caption"><div><strong>Thoughtful by design.</strong><span>Web · Mobile · Interactive</span></div><span class="card-mark" aria-hidden="true">✳</span></div>
+        </aside>
+      </section>
+      <section class="details" aria-label="Contact and social profiles">
+        <div><h2 class="detail-label">Say hello</h2><div class="contact-row"><a class="email-link" href="mailto:agrawalayushi086@gmail.com">agrawalayushi086@gmail.com</a></div></div>
+        <div><h2 class="detail-label">Find me online</h2><div class="socials">
+          <a class="social-link" href="https://www.linkedin.com/in/ayushi-agrawal-209561226" target="_blank" rel="noopener noreferrer" aria-label="Ayushi Agrawal on LinkedIn, opens in a new tab">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.98V9.4h2.95v9.5ZM6.45 8.1a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19 18.9h-2.95v-4.62c0-1.1-.02-2.51-1.53-2.51-1.54 0-1.78 1.2-1.78 2.43v4.7H9.8V9.4h2.83v1.3h.04c.39-.75 1.35-1.54 2.78-1.54 2.97 0 3.52 1.95 3.52 4.48v5.26Z"/></svg>
+            LinkedIn
+          </a>
+        </div></div>
+      </section>
+    </main>
+    <footer><div class="footer-inner"><span>© <span id="year"></span> Ayushi Agrawal</span><span>Made with care and curiosity.</span></div></footer>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const status = document.getElementById('copy-status');
+      const email = 'agrawalayushi086@gmail.com';
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function setTheme(theme, persist = true) {
+        root.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
+        themeLabel.textContent = isDark ? 'Dark' : 'Light';
+        themeIcon.innerHTML = isDark
+          ? '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+        document.querySelector('meta[name="theme-color"]').content = isDark ? '#171a17' : '#f5f4f0';
+        if (persist) {
+          try { localStorage.setItem('theme', theme); } catch { /* Theme still works for this page view. */ }
+        }
+      }
+      toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+      const handleSystemThemeChange = event => {
+        try { if (!localStorage.getItem('theme')) setTheme(event.matches ? 'dark' : 'light', false); }
+        catch { setTheme(event.matches ? 'dark' : 'light', false); }
+      };
+      if (typeof media.addEventListener === 'function') {
+        media.addEventListener('change', handleSystemThemeChange);
+      } else if (typeof media.addListener === 'function') {
+        media.addListener(handleSystemThemeChange);
+      }
+
+      async function copyEmail() {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(email);
+          status.textContent = 'Email copied to clipboard.';
+        } catch {
+          const fallback = document.createElement('textarea');
+          fallback.value = email;
+          fallback.setAttribute('readonly', '');
+          fallback.style.position = 'fixed';
+          fallback.style.opacity = '0';
+          fallback.style.fontSize = '16px';
+          fallback.style.left = '-9999px';
+          document.body.append(fallback);
+          fallback.select();
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          fallback.remove();
+          status.textContent = copied
+            ? 'Email copied to clipboard.'
+            : 'Could not copy automatically. Email: ' + email;
+        }
+      }
+      document.getElementById('copy-email').addEventListener('click', copyEmail);
+      document.getElementById('year').textContent = new Date().getFullYear();
+      setTheme(root.dataset.theme, false);
+    })();
+  </script>
+</body>
+</html>
